@@ -1,0 +1,17 @@
+/* eslint-disable prettier/prettier */
+export const setUser = (user) => {
+  localStorage.setItem('user', JSON.stringify(user))
+}
+
+export const getUser = () => {
+  const user = localStorage.getItem('user')
+  return user ? JSON.parse(user) : null
+}
+
+export const isLoggedIn = () => {
+  return getUser() !== null
+}
+
+export const logout = () => {
+  localStorage.removeItem('user')
+}
