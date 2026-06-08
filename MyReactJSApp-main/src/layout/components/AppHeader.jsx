@@ -45,9 +45,9 @@ import {
   cilSun,
 } from '@coreui/icons'
 
-import { AppBreadcrumb } from './index'
-import { AppHeaderDropdown } from './header/index'
-
+// import { AppBreadcrumb } from './index'
+import AppHeaderDropdown from './AppHeaderDropdown'
+import { getRole } from '../../auth'
 /**
  * AppHeader functional component
  *
@@ -87,15 +87,19 @@ const AppHeader = () => {
         </CHeaderToggler>
         <CHeaderNav className="d-none d-md-flex">
           <CNavItem>
-            <CNavLink to="/dashboard" as={NavLink}>
-              Dashboard
+            <CNavLink to={getRole() === 'admin' ? '/dashboard' : '/user-dashboard'} as={NavLink}>
+              {getRole() === 'admin' ? 'Dashboard' : 'User'}
             </CNavLink>
           </CNavItem>
           <CNavItem>
-            <CNavLink href="#">Users</CNavLink>
+            <CNavLink to="/profile" as={NavLink}>
+              Profile
+            </CNavLink>
           </CNavItem>
           <CNavItem>
-            <CNavLink href="#">Settings</CNavLink>
+            <CNavLink to="/settings" as={NavLink}>
+              Settings
+            </CNavLink>
           </CNavItem>
         </CHeaderNav>
         <CHeaderNav className="ms-auto">

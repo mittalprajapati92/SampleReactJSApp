@@ -23,7 +23,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
-import { routes } from '../routes'
+import { routes } from '../../routes'
+import { getRole } from '../../auth'
+import RoleProtectedRoute from '../../Routes/RoleProtedRoutes'
 
 /**
  * AppContent functional component
@@ -39,7 +41,7 @@ import { routes } from '../routes'
  */
 const AppContent = () => {
   return (
-    <CContainer className="px-4" lg>
+    <CContainer fluid className="px-4">
       <Suspense fallback={<CSpinner color="primary" />}>
         <Routes>
           {routes.map((route, idx) => {
@@ -50,12 +52,22 @@ const AppContent = () => {
                   path={route.path}
                   exact={route.exact}
                   name={route.name}
-                  element={<route.element />}
+                  element={
+                    <RoleProtectedRoute allowedRoles={route.roles}>
+                      <route.element />
+                    </RoleProtectedRoute>
+                  }
                 />
               )
             )
           })}
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+          <Route
+            path="/"
+            element={
+              <Navigate to={getRole() === 'admin' ? '/dashboard' : '/user-dashboard'} replace />
+            }
+          />
         </Routes>
       </Suspense>
     </CContainer>

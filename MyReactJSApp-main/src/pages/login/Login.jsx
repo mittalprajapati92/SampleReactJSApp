@@ -15,7 +15,7 @@ import {
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilLockLocked, cilUser } from '@coreui/icons'
-import { setUser } from '../../../auth'
+import { login } from '../../auth'
 
 const Login = () => {
   const [username, setUsername] = useState('')
@@ -43,8 +43,14 @@ const Login = () => {
       }
 
       // store user session
-      setUser(user)
-      navigate('/dashboard')
+      if (user) {
+        login(user)
+        if (user.role === 'admin') {
+          navigate('/dashboard')
+        } else {
+          navigate('/user-dashboard')
+        }
+      }
 
       // redirect
       //navigate('/dashboard')

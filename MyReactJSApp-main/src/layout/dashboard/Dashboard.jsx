@@ -50,9 +50,9 @@ import avatar4 from 'src/assets/images/avatars/4.jpg'
 import avatar5 from 'src/assets/images/avatars/5.jpg'
 import avatar6 from 'src/assets/images/avatars/6.jpg'
 
-import WidgetsBrand from '../widgets/WidgetsBrand'
-import WidgetsDropdown from '../widgets/WidgetsDropdown'
 import MainChart from './MainChart'
+import WidgetsBrand from '../../views/widgets/WidgetsBrand'
+import WidgetsDropdown from '../../views/widgets/WidgetsDropdown'
 
 const Dashboard = () => {
   const progressExample = [

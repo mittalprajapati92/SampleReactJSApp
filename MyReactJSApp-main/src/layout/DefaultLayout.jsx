@@ -20,7 +20,7 @@
  */
 
 import React from 'react'
-import { AppContent, AppSidebar, AppFooter, AppHeader } from '../components/index'
+import { AppSidebar, AppHeader, AppContent, AppFooter } from './components'
 
 /**
  * DefaultLayout functional component
